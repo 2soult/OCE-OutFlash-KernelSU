@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OCE 外闪适配</string>
+    <string name="module_desc">OCE 外闪修复。支持相机 7.006.123、7.006.352 和设备空间 17.25.10、17.25.20。由 KernelSU 模块启用。</string>
+</resources>

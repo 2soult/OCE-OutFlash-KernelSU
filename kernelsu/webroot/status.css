@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, Roboto, "Noto Sans SC", system-ui, sans-serif;
+  background: #f5f7fc;
+  color: #1b2335;
+  --surface: #fff;
+  --border: #dce3ef;
+  --muted-text: #4f5b70;
+  --primary: #344f9e;
+  --on-primary: #fff;
+  --idle-bg: #eaf0fb;
+  --idle-text: #34466c;
+  --supported-bg: #e0f3e7;
+  --supported-text: #165c36;
+  --unsupported-bg: #fbe8e7;
+  --unsupported-text: #9a2c2c;
+  --error-bg: #fcf0d9;
+  --error-text: #765111;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #121621;
+    color: #f0f3fb;
+    --surface: #1c2331;
+    --border: #354156;
+    --muted-text: #afbbd1;
+    --primary: #b6c6ff;
+    --on-primary: #192b62;
+    --idle-bg: #303c55;
+    --idle-text: #d6e1fb;
+    --supported-bg: #214632;
+    --supported-text: #b2e8c5;
+    --unsupported-bg: #532e36;
+    --unsupported-text: #ffc4c7;
+    --error-bg: #4b3e22;
+    --error-text: #fce1ac;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+main {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.page-header, .app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.page-header { margin-bottom: 1rem; }
+h1, h2, dl, dd, p { margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.125rem; }
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  font: inherit;
+  font-weight: 650;
+}
+
+button:disabled { opacity: 0.55; }
+button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+.results { display: grid; gap: 0.75rem; }
+
+@media (min-width: 34rem) {
+  .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.app {
+  padding: 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 1rem;
+  background: var(--idle-bg);
+  color: var(--idle-text);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.badge[data-state="supported"] { background: var(--supported-bg); color: var(--supported-text); }
+.badge[data-state="unsupported"] { background: var(--unsupported-bg); color: var(--unsupported-text); }
+.badge[data-state="error"] { background: var(--error-bg); color: var(--error-text); }
+
+dl { margin-top: 1rem; }
+dt, .hint { color: var(--muted-text); font-size: 0.875rem; line-height: 1.6; }
+dd { margin-top: 0.25rem; font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hint { margin: 0.875rem 0.125rem 0; }
+
+.contributors { margin-top: 1.5rem; }
+.contributors > h2 { margin-bottom: 0.75rem; color: var(--primary); }
+
+.contributor-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contributor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 1.125rem;
+  background: var(--surface);
+}
+
+.contributor-avatar {
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contributor-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contributor-info p {
+  margin-top: 0.2rem;
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.contributor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--idle-bg);
+  color: var(--idle-text);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.contributor-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.contributor-link[aria-busy="true"] { opacity: 0.65; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

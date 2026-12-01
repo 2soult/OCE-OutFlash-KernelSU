@@ -1,0 +1,4 @@
+camera|com.oplus.camera|7.006.123|60000
+camera|com.oplus.camera|7.006.352|60000
+devices|com.heytap.mydevices|17.25.10|1725010
+devices|com.heytap.mydevices|17.25.20|1725020

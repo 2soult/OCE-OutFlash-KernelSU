@@ -1,0 +1,15 @@
+version: 3.0.3
+apkFileName: OCE-OutFlashSync-ColorOS17.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 35
+  targetSdkVersion: 36
+versionInfo:
+  versionCode: 17004
+  versionName: 1.7.0
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc

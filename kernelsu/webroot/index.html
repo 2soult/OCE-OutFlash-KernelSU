@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>版本兼容性</title>
+  <link rel="stylesheet" href="status.css">
+  <script src="status.js" defer></script>
+  <script src="contributors.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>版本兼容性</h1>
+      <button id="refresh" type="button">刷新</button>
+    </header>
+
+    <div id="results" class="results" aria-busy="true">
+      <section class="app" data-app="camera" aria-labelledby="camera-title">
+        <div class="app-header">
+          <h2 id="camera-title">相机</h2>
+          <span class="badge" data-state="loading">检测中</span>
+        </div>
+        <dl>
+          <dt>已安装版本</dt>
+          <dd data-version>—</dd>
+        </dl>
+      </section>
+
+      <section class="app" data-app="devices" aria-labelledby="devices-title">
+        <div class="app-header">
+          <h2 id="devices-title">设备空间</h2>
+          <span class="badge" data-state="loading">检测中</span>
+        </div>
+        <dl>
+          <dt>已安装版本</dt>
+          <dd data-version>—</dd>
+        </dl>
+      </section>
+    </div>
+
+    <div id="announcement" class="visually-hidden" role="status"></div>
+    <p id="error" class="hint" role="alert" hidden></p>
+    <noscript><p class="hint">请在 KernelSU 管理器的模块页面打开此页。</p></noscript>
+
+    <section class="contributors" aria-labelledby="contributors-title">
+      <h2 id="contributors-title">贡献列表</h2>
+      <ul class="contributor-list" role="list">
+        <li class="contributor">
+          <img class="contributor-avatar" src="contributors/soulboytinwe.jpg" alt="" width="48" height="48">
+          <div class="contributor-info">
+            <h3>soulboytinwe</h3>
+            <p>二改作者</p>
+            <a class="contributor-link" href="https://www.coolapk.com/u/3018539" data-coolapk="3018539"
+                target="_blank" rel="noopener noreferrer" aria-label="soulboytinwe 的酷安主页">
+              <img src="contributors/coolapk.png" alt="" width="18" height="18">酷安
+            </a>
+          </div>
+        </li>
+        <li class="contributor">
+          <img class="contributor-avatar" src="contributors/wangduoyu.gif" alt="" width="48" height="48">
+          <div class="contributor-info">
+            <h3>王多鱼9527</h3>
+            <p>原作者</p>
+            <a class="contributor-link" href="https://www.coolapk.com/u/4162079" data-coolapk="4162079"
+                target="_blank" rel="noopener noreferrer" aria-label="王多鱼9527 的酷安主页">
+              <img src="contributors/coolapk.png" alt="" width="18" height="18">酷安
+            </a>
+          </div>
+        </li>
+        <li class="contributor">
+          <img class="contributor-avatar" src="contributors/daxiaamu.jpg" alt="" width="48" height="48">
+          <div class="contributor-info">
+            <h3>大侠阿木</h3>
+            <p>闪光灯互联适配</p>
+            <a class="contributor-link" href="https://www.coolapk.com/u/481895" data-coolapk="481895"
+                target="_blank" rel="noopener noreferrer" aria-label="大侠阿木的酷安主页">
+              <img src="contributors/coolapk.png" alt="" width="18" height="18">酷安
+            </a>
+          </div>
+        </li>
+      </ul>
+      <p id="contributor-error" class="hint" role="alert" hidden>无法打开酷安主页，请稍后重试。</p>
+    </section>
+    <p class="hint">修复需要 LSPosed。请在 LSPosed 启用修复模块并确认作用域包含相机和设备空间。</p>
+  </main>
+</body>
+</html>

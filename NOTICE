@@ -1,0 +1,15 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This adaptation source code and its build/test support are licensed under the
+GNU General Public License, version 3 or (at your option) any later version.
+The complete version 3 license text is provided in COPYING.
+
+This program is distributed without any warranty, including the implied
+warranties of merchantability or fitness for a particular purpose.
+
+Proprietary camera and device-space implementations referenced for compatibility
+are not included in this source distribution and retain their original rights.
+
+Contributor profile images and the Coolapk mark are used for attribution and
+retain their respective owners' rights. The software license does not relicense
+these images or marks.
