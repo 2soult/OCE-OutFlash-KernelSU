@@ -1,17 +1,18 @@
-# OCE 外闪适配 1.7.0
+# OCE 外闪适配 1.7.1
 
-从 [GitHub Releases](https://github.com/2soult/OCE-OutFlash-KernelSU/releases) 下载 `OCE-OutFlash-KernelSU-1.7.0.zip`，在 KernelSU 或 SukiSU 管理器中安装。重启后可在模块详情页查看版本和适配状态。ZIP 内含同版本的 LSPosed APK。
+下载 `OCE-OutFlash-KernelSU-1.7.1.zip`，在 KernelSU 或 SukiSU 管理器中安装。重启后可在模块详情页查看版本和适配状态。ZIP 内含同版本的 LSPosed APK。
 
 | 应用 | 支持版本 | 版本代码 |
 |---|---|---:|
 | 相机 `com.oplus.camera` | 7.006.123 | 60000 |
+| 相机 `com.oplus.camera` | 7.006.317 | 60000 |
 | 相机 `com.oplus.camera` | 7.006.352 | 60000 |
 | 设备空间 `com.heytap.mydevices` | 17.25.10 | 1725010 |
 | 设备空间 `com.heytap.mydevices` | 17.25.20 | 1725020 |
 
 两个应用独立判断。版本名称和版本代码均匹配时，详情页显示「支持」并允许该应用加载修复。其他已安装版本显示其版本名称和「不支持」。模块卡片使用固定简介。详情页可手动刷新前台 Android 用户的当前版本。
 
-修复 APK 包名为 `com.oce.outflash.cos17`，版本码 17004，使用传统 LSPosed API，无桌面入口。相机兼容依赖 ColorOS 的 Camera Unit SDK。新版相机已核对拍摄阶段、设备连接、命令 05、相机界面和设备发现映射，新版设备空间沿用与旧 APK 相同的外闪能力判断方法。
+修复 APK 包名为 `com.oce.outflash.cos17`，版本码 17005，使用传统 LSPosed API，无桌面入口。相机兼容依赖 ColorOS 的 Camera Unit SDK。新版相机已核对拍摄阶段、设备连接、命令 05、相机界面和设备发现映射，新版设备空间沿用与旧 APK 相同的外闪能力判断方法。
 
 ## 最终行为
 
@@ -39,26 +40,6 @@
 
 以下为 1.6.0-17 的实机基线。2026-11-15，在 Find X8 Ultra 17.0.0.104、相机 7.006.123 和设备空间 17.25.10 上，test12 同一相机进程 15 次拍摄全部保存，无新增相机崩溃及之前的 RAW 越界或预览恢复 -38。用户最后一轮 8 张实际主闪均为 600 毫秒，照片被闪光照亮，未见之前的横向黑条或整张发黑。
 
-| 最后一轮场景 | 数量 | 输入与成片 |
-|---|---:|---|
-| 大师JPG MAX近距离2× | 3 | 每张四帧4096×3072 RAW，12.6MP JPEG |
-| 普通超清优先2× | 3 | 每张四组4096×3072 DOL配对，12.6MP JPEG |
-| 大师JPG MAX 1× | 1 | 四帧真实8192×6144 RAW，50.3MP JPEG |
-| 普通1× | 1 | 原厂本拍选择feature61 DOL，12.6MP JPEG |
-
-全部RAW曝光起点位于实际主闪内。大师逐帧曝光与滚动扫描数据完整，最迟366.143毫秒完成，距灯灭约234毫秒。普通DOL逐帧曝光/滚动扫描元数据为空，覆盖结论结合RAW起点与成片检查。最后普通1×没有走此前26MP全尺寸路径，因此本轮不把该张记为26MP验证。
-
-旧版 1.6.0-17 沿用 test12 的拍摄实现，并把实机已用的 600 毫秒设为默认值。先前 test6/test8 已验证普通 26MP 和大师 50MP 的全尺寸输入。动态主闪曾验证大师 50MP，普通 26MP 动态主闪尚待独立验证。更多记录见 VALIDATION.md。
-
-大师JPG MAX成片后原厂APS处理可能需等约4～7秒才允许下一拍，关闭外闪也有相同等待；保留原厂排队限制。长曝光、夜景、前置、连拍和其他灯具没有完整验证，600毫秒是本机本场景已验证值。
-
-## 诊断与回退
-
-诊断日志标签 OCEOutFlash17：查看 dynamic main queued、命令05 wire、灯phase3/4、flash captureBurst dispatch、flash exposure和拍摄事务结束。实际主闪时长用同一第二波形phase3→4设备时间差计算。预闪末尾零强度主段也有短phase3/4，须区分；host通知时间不等于灯的执行时间。保存成功结合照片、renameSuccess=true或完整保存日志确认。
-
-需要停用时，在 KernelSU 关闭模块并重启。也可在 LSPosed 停用修复 APK，随后重新启动相机和设备空间。若在 KernelSU 或 SukiSU 选择「卸载」，重启后模块会在 Android 启动完成时一并卸载 `com.oce.outflash.cos17`。若回退到 1.6.0-17，卸载完成后可安装旧版并重新确认 LSPosed 作用域。
-
-root诊断属性在进程启动时读取，普通安装无需设置：
 
 | persist.oce17.outflash.后缀 | 默认值 | 作用 |
 |---|---|---|
